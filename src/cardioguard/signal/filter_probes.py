@@ -70,10 +70,23 @@ def _design_causal_bandpass(
     return signal.butter(order, [low_hz / (0.5 * fs), high_hz / (0.5 * fs)], btype="bandpass", output="sos")
 
 
+def _sos_group_delay_samples(sos: np.ndarray, w_or_n: int = 2048, fs: float = SAMPLING_RATE) -> tuple[np.ndarray, np.ndarray]:
+    """Numerically exact group delay of an SOS cascade (avoids f=0 high-pass pole singularity)."""
+    import warnings
+
+    freqs = np.linspace(0.05, 0.5 * fs, w_or_n)
+    total_gd = np.zeros_like(freqs, dtype=np.float64)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        for row in sos:
+            _, gd = signal.group_delay((row[:3], row[3:]), w=freqs, fs=fs)
+            total_gd += gd
+    return freqs, total_gd
+
+
 def compute_sos_peak_group_delay_ms(sos: np.ndarray, fs: float = SAMPLING_RATE) -> float:
     """Estimate peak group delay (ms) in the 0.5-40 Hz clinical ECG band for an SOS filter."""
-    b, a = signal.sos2tf(sos)
-    w, gd = signal.group_delay((b, a), w=2048, fs=fs)
+    w, gd = _sos_group_delay_samples(sos, w_or_n=2048, fs=fs)
     mask = (w >= 0.5) & (w <= min(40.0, 0.45 * fs))
     return float(np.max(gd[mask]) / fs * 1000.0)
 
@@ -206,8 +219,7 @@ class ClinicalFilterSuite:
             return {"freq_hz": w, "magnitude": np.abs(h) ** 2, "group_delay_ms": np.zeros_like(w)}
         sos = self._sos_hpf if probe_name == "causal_hpf_05" else self._sos_bp
         w, h = signal.sosfreqz(sos, worN=n_freqs, fs=self.fs)
-        b, a = signal.sos2tf(sos)
-        _, gd = signal.group_delay((b, a), w=n_freqs, fs=self.fs)
+        _, gd = _sos_group_delay_samples(sos, w_or_n=n_freqs, fs=self.fs)
         return {
             "freq_hz": w,
             "magnitude": np.abs(h),

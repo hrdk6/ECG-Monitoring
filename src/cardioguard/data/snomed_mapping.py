@@ -132,6 +132,89 @@ def map_snomed_codes_to_targets(codes: Iterable[str]) -> np.ndarray:
     return y
 
 
+# Exact lowercase PhysioNet clinical diagnosis string -> Screening Target mapping
+# Verified directly against every unique label in Georgia G12EC, CPSC 2018, and CPSC-Extra.
+TEXT_DX_TO_CLASSES: dict[str, tuple[str, ...]] = {
+    # MI
+    "myocardial infarction": ("MI",),
+    "acute myocardial infarction": ("MI",),
+    "anterior myocardial infarction": ("MI",),
+    "old myocardial infarction": ("MI",),
+    # STTC
+    "myocardial ischemia": ("STTC",),
+    "acute myocardial ischemia": ("STTC",),
+    "chronic myocardial ischemia": ("STTC",),
+    "anterior ischemia": ("STTC",),
+    "inferior ischaemia": ("STTC",),
+    "lateral ischaemia": ("STTC",),
+    "nonspecific st t abnormality": ("STTC",),
+    "s t changes": ("STTC",),
+    "st depression": ("STTC",),
+    "inferior st segment depression": ("STTC",),
+    "st elevation": ("STTC",),
+    "st interval abnormal": ("STTC",),
+    "t wave abnormal": ("STTC",),
+    "t wave inversion": ("STTC",),
+    "left ventricular strain": ("STTC",),
+    # CD
+    "left bundle branch block": ("CD",),
+    "complete left bundle branch block": ("CD",),
+    "incomplete left bundle branch block": ("CD",),
+    "right bundle branch block": ("CD",),
+    "complete right bundle branch block": ("CD",),
+    "incomplete right bundle branch block": ("CD",),
+    "bundle branch block": ("CD",),
+    "left anterior fascicular block": ("CD",),
+    "left posterior fascicular block": ("CD",),
+    "nonspecific intraventricular conduction disorder": ("CD",),
+    "diffuse intraventricular block": ("CD",),
+    "1st degree av block": ("CD",),
+    "2nd degree av block": ("CD",),
+    "complete heart block": ("CD",),
+    "av block": ("CD",),
+    "wolff parkinson white pattern": ("CD",),
+    "ventricular pre excitation": ("CD",),
+    # HYP
+    "left ventricular hypertrophy": ("HYP",),
+    "right ventricular hypertrophy": ("HYP",),
+    "ventricular hypertrophy": ("HYP",),
+    "left atrial enlargement": ("HYP",),
+    "left atrial hypertrophy": ("HYP",),
+    "left atrial abnormality": ("HYP",),
+    "right atrial hypertrophy": ("HYP",),
+    "right atrial abnormality": ("HYP",),
+    "atrial hypertrophy": ("HYP",),
+    # AFIB
+    "atrial fibrillation": ("AFIB",),
+    "paroxysmal atrial fibrillation": ("AFIB",),
+    "chronic atrial fibrillation": ("AFIB",),
+    "rapid atrial fibrillation": ("AFIB",),
+    "atrial fibrillation and flutter": ("AFIB",),
+}
+
+BENIGN_TEXT_WITH_NSR: frozenset[str] = frozenset({"sinus rhythm", "sinus arrhythmia"})
+
+
+def map_text_diagnoses_to_targets(labels: Iterable[str]) -> np.ndarray:
+    """Convert PhysioNet English diagnosis strings (Georgia, CPSC 2018, CPSC-Extra) to 6-dim binary target."""
+    y = np.zeros(NUM_CLASSES, dtype=np.float32)
+    clean = [str(s).strip().lower() for s in labels if str(s).strip()]
+    if not clean:
+        return y
+
+    for dx in clean:
+        mapped = TEXT_DX_TO_CLASSES.get(dx)
+        if mapped:
+            for cls in mapped:
+                y[CLASS_TO_IDX[cls]] = 1.0
+
+    has_nsr = "sinus rhythm" in clean
+    has_non_benign = any(dx not in BENIGN_TEXT_WITH_NSR for dx in clean)
+    if has_nsr and not has_non_benign:
+        y[CLASS_TO_IDX["NORM"]] = 1.0
+    return y
+
+
 def map_ptbxl_scp_codes(
     scp_dict: dict[str, float],
     diag_agg_map: dict[str, str],
@@ -144,12 +227,13 @@ def map_ptbxl_scp_codes(
       - `AFIB`: set if `'AFIB'` appears in `scp_codes` with likelihood > 0.
     """
     y = np.zeros(NUM_CLASSES, dtype=np.float32)
-    for code, likelihood in scp_dict.items():
+    for code, _likelihood in scp_dict.items():
         if code in diag_agg_map:
             superclass = diag_agg_map[code]
             if superclass in CLASS_TO_IDX:
                 y[CLASS_TO_IDX[superclass]] = 1.0
-        if code == "AFIB" and (likelihood is None or float(likelihood) > 0.0):
+        # In PTB-XL, rhythm codes (like AFIB) store 0.0 when likelihood is unspecified (meaning present!).
+        if code == "AFIB":
             y[CLASS_TO_IDX["AFIB"]] = 1.0
     return y
 

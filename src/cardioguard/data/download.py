@@ -131,7 +131,7 @@ def selective_extract_remote_zip(
     final_url = head.url
 
     print(f"[remotezip] Reading central directory for {desc}...")
-    with RemoteZip(final_url, initial_buffer_size=2 * 1024 * 1024) as rz:
+    with RemoteZip(final_url, initial_buffer_size=14 * 1024 * 1024) as rz:
         infos = [info for info in rz.infolist() if not info.is_dir() and member_filter(info.filename)]
 
     # Skip files already present with matching uncompressed size

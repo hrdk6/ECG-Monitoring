@@ -1,0 +1,90 @@
+{
+  "n_samples": 2183,
+  "evaluable_classes": [
+    "NORM",
+    "MI",
+    "STTC",
+    "CD",
+    "HYP",
+    "AFIB"
+  ],
+  "macro_auroc": 0.90381,
+  "macro_auroc_super5": 0.88781,
+  "macro_auprc": 0.75329,
+  "macro_ece": 0.024,
+  "macro_brier": 0.09019,
+  "per_class": {
+    "NORM": {
+      "evaluable": true,
+      "n_pos": 955,
+      "prevalence": 0.43747,
+      "auroc": 0.91543,
+      "auprc": 0.88346,
+      "f1": 0.81896,
+      "sensitivity_at_screen_thr": 0.85026,
+      "specificity_at_screen_thr": 0.8241,
+      "ece": 0.02883,
+      "brier": 0.11667
+    },
+    "MI": {
+      "evaluable": true,
+      "n_pos": 540,
+      "prevalence": 0.24737,
+      "auroc": 0.86403,
+      "auprc": 0.71367,
+      "f1": 0.57241,
+      "sensitivity_at_screen_thr": 0.46111,
+      "specificity_at_screen_thr": 0.9507,
+      "ece": 0.02713,
+      "brier": 0.12024
+    },
+    "STTC": {
+      "evaluable": true,
+      "n_pos": 528,
+      "prevalence": 0.24187,
+      "auroc": 0.87911,
+      "auprc": 0.68124,
+      "f1": 0.56793,
+      "sensitivity_at_screen_thr": 0.48295,
+      "specificity_at_screen_thr": 0.93051,
+      "ece": 0.03208,
+      "brier": 0.1184
+    },
+    "CD": {
+      "evaluable": true,
+      "n_pos": 495,
+      "prevalence": 0.22675,
+      "auroc": 0.88077,
+      "auprc": 0.77993,
+      "f1": 0.7,
+      "sensitivity_at_screen_thr": 0.62222,
+      "specificity_at_screen_thr": 0.95438,
+      "ece": 0.02432,
+      "brier": 0.09466
+    },
+    "HYP": {
+      "evaluable": true,
+      "n_pos": 268,
+      "prevalence": 0.12277,
+      "auroc": 0.89973,
+      "auprc": 0.6482,
+      "f1": 0.5493,
+      "sensitivity_at_screen_thr": 0.43657,
+      "specificity_at_screen_thr": 0.97859,
+      "ece": 0.02127,
+      "brier": 0.068
+    },
+    "AFIB": {
+      "evaluable": true,
+      "n_pos": 151,
+      "prevalence": 0.06917,
+      "auroc": 0.9838,
+      "auprc": 0.81324,
+      "f1": 0.75862,
+      "sensitivity_at_screen_thr": 0.72848,
+      "specificity_at_screen_thr": 0.98573,
+      "ece": 0.01035,
+      "brier": 0.02315
+    }
+  }
+}

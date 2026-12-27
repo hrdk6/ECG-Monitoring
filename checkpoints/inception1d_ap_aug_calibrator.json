@@ -1,0 +1,34 @@
+{
+  "temperatures": {
+    "NORM": 1.4396,
+    "MI": 1.3049,
+    "STTC": 1.2509,
+    "CD": 1.254,
+    "HYP": 1.3177,
+    "AFIB": 1.5761
+  },
+  "f1_thresholds": {
+    "NORM": 0.5,
+    "MI": 0.37,
+    "STTC": 0.4,
+    "CD": 0.32,
+    "HYP": 0.27,
+    "AFIB": 0.28
+  },
+  "high_sens_thresholds": {
+    "NORM": 0.6153,
+    "MI": 0.1438,
+    "STTC": 0.257,
+    "CD": 0.1488,
+    "HYP": 0.1264,
+    "AFIB": 0.2013
+  },
+  "target_sensitivities": {
+    "NORM": 0.85,
+    "MI": 0.9,
+    "STTC": 0.88,
+    "CD": 0.88,
+    "HYP": 0.85,
+    "AFIB": 0.92
+  }
+}

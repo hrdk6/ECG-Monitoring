@@ -1,0 +1,1789 @@
+{
+  "ptbxl_test": [
+    {
+      "index": 0,
+      "record_id": "63",
+      "age": 30,
+      "sex": "Male",
+      "device": "CS-12   E",
+      "ground_truth": [
+        "MI"
+      ]
+    },
+    {
+      "index": 1,
+      "record_id": "2322",
+      "age": 76,
+      "sex": "Female",
+      "device": "AT-6 C 5.0",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "HYP"
+      ]
+    },
+    {
+      "index": 2,
+      "record_id": "4177",
+      "age": 70,
+      "sex": "Female",
+      "device": "CS-12",
+      "ground_truth": [
+        "MI"
+      ]
+    },
+    {
+      "index": 3,
+      "record_id": "6305",
+      "age": 76,
+      "sex": "Female",
+      "device": "CS-12",
+      "ground_truth": [
+        "MI"
+      ]
+    },
+    {
+      "index": 4,
+      "record_id": "8406",
+      "age": 70,
+      "sex": "Male",
+      "device": "CS-12",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "CD",
+        "HYP"
+      ]
+    },
+    {
+      "index": 5,
+      "record_id": "10965",
+      "age": 85,
+      "sex": "Female",
+      "device": "CS-12",
+      "ground_truth": [
+        "MI",
+        "CD"
+      ]
+    },
+    {
+      "index": 6,
+      "record_id": "12618",
+      "age": 69,
+      "sex": "Male",
+      "device": "AT-6 C 5.5",
+      "ground_truth": [
+        "MI"
+      ]
+    },
+    {
+      "index": 7,
+      "record_id": "14762",
+      "age": 55,
+      "sex": "Female",
+      "device": "CS-12   E",
+      "ground_truth": [
+        "MI"
+      ]
+    },
+    {
+      "index": 8,
+      "record_id": "318",
+      "age": 56,
+      "sex": "Male",
+      "device": "AT-6 C 5.5",
+      "ground_truth": [
+        "STTC",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 9,
+      "record_id": "3241",
+      "age": 75,
+      "sex": "Male",
+      "device": "CS-12",
+      "ground_truth": [
+        "MI",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 10,
+      "record_id": "5885",
+      "age": 64,
+      "sex": "Female",
+      "device": "AT-6 C",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 11,
+      "record_id": "7811",
+      "age": 75,
+      "sex": "Male",
+      "device": "AT-60    3",
+      "ground_truth": [
+        "CD",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 12,
+      "record_id": "10054",
+      "age": 300,
+      "sex": "Female",
+      "device": "AT-6     6",
+      "ground_truth": [
+        "STTC",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 13,
+      "record_id": "13333",
+      "age": 84,
+      "sex": "Female",
+      "device": "CS-12",
+      "ground_truth": [
+        "STTC",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 14,
+      "record_id": "15796",
+      "age": 45,
+      "sex": "Female",
+      "device": "CS-12   E",
+      "ground_truth": [
+        "NORM",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 15,
+      "record_id": "16905",
+      "age": 82,
+      "sex": "Male",
+      "device": "AT-6 C 5.5",
+      "ground_truth": [
+        "MI",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 16,
+      "record_id": "65",
+      "age": 62,
+      "sex": "Male",
+      "device": "CS-12   E",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 17,
+      "record_id": "2345",
+      "age": 46,
+      "sex": "Female",
+      "device": "CS-12",
+      "ground_truth": [
+        "MI",
+        "CD"
+      ]
+    },
+    {
+      "index": 18,
+      "record_id": "4238",
+      "age": 55,
+      "sex": "Male",
+      "device": "CS-12",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 19,
+      "record_id": "6404",
+      "age": 80,
+      "sex": "Male",
+      "device": "CS-12",
+      "ground_truth": [
+        "MI",
+        "CD",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 20,
+      "record_id": "8632",
+      "age": 45,
+      "sex": "Female",
+      "device": "CS-12",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 21,
+      "record_id": "10837",
+      "age": 66,
+      "sex": "Female",
+      "device": "CS100    3",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "CD",
+        "HYP"
+      ]
+    },
+    {
+      "index": 22,
+      "record_id": "12770",
+      "age": 71,
+      "sex": "Female",
+      "device": "AT-6 C 5.8",
+      "ground_truth": [
+        "STTC",
+        "CD"
+      ]
+    },
+    {
+      "index": 23,
+      "record_id": "15101",
+      "age": 79,
+      "sex": "Female",
+      "device": "AT-6 C 5.5",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 24,
+      "record_id": "116",
+      "age": 49,
+      "sex": "Female",
+      "device": "CS-12   E",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 25,
+      "record_id": "1998",
+      "age": 78,
+      "sex": "Male",
+      "device": "AT-6     6",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "CD"
+      ]
+    },
+    {
+      "index": 26,
+      "record_id": "3590",
+      "age": 80,
+      "sex": "Male",
+      "device": "CS-12",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 27,
+      "record_id": "5873",
+      "age": 73,
+      "sex": "Female",
+      "device": "AT-6 C",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 28,
+      "record_id": "7919",
+      "age": 80,
+      "sex": "Female",
+      "device": "CS-12",
+      "ground_truth": [
+        "STTC",
+        "CD",
+        "HYP"
+      ]
+    },
+    {
+      "index": 29,
+      "record_id": "9756",
+      "age": 49,
+      "sex": "Male",
+      "device": "CS100    3",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "HYP",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 30,
+      "record_id": "11868",
+      "age": 57,
+      "sex": "Female",
+      "device": "CS-12   E",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 31,
+      "record_id": "14217",
+      "age": 57,
+      "sex": "Female",
+      "device": "CS-12   E",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 32,
+      "record_id": "162",
+      "age": 85,
+      "sex": "Female",
+      "device": "AT-6 C",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "CD",
+        "HYP"
+      ]
+    },
+    {
+      "index": 33,
+      "record_id": "2103",
+      "age": 300,
+      "sex": "Female",
+      "device": "AT-6     6",
+      "ground_truth": [
+        "STTC",
+        "HYP"
+      ]
+    },
+    {
+      "index": 34,
+      "record_id": "3842",
+      "age": 61,
+      "sex": "Male",
+      "device": "CS-12   E",
+      "ground_truth": [
+        "STTC",
+        "HYP"
+      ]
+    },
+    {
+      "index": 35,
+      "record_id": "5830",
+      "age": 35,
+      "sex": "Male",
+      "device": "AT-6 C 5.5",
+      "ground_truth": [
+        "HYP"
+      ]
+    },
+    {
+      "index": 36,
+      "record_id": "7670",
+      "age": 66,
+      "sex": "Male",
+      "device": "AT-60    3",
+      "ground_truth": [
+        "HYP"
+      ]
+    },
+    {
+      "index": 37,
+      "record_id": "8744",
+      "age": 87,
+      "sex": "Female",
+      "device": "CS-12",
+      "ground_truth": [
+        "STTC",
+        "CD",
+        "HYP"
+      ]
+    },
+    {
+      "index": 38,
+      "record_id": "10594",
+      "age": 65,
+      "sex": "Female",
+      "device": "AT-60    3",
+      "ground_truth": [
+        "STTC",
+        "HYP"
+      ]
+    },
+    {
+      "index": 39,
+      "record_id": "13233",
+      "age": 59,
+      "sex": "Male",
+      "device": "AT-60    3",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "HYP"
+      ]
+    },
+    {
+      "index": 40,
+      "record_id": "9",
+      "age": 55,
+      "sex": "Male",
+      "device": "CS-12   E",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 41,
+      "record_id": "1355",
+      "age": 66,
+      "sex": "Female",
+      "device": "AT-6 C 5.5",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 42,
+      "record_id": "2910",
+      "age": 84,
+      "sex": "Male",
+      "device": "CS-12",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 43,
+      "record_id": "4542",
+      "age": 22,
+      "sex": "Female",
+      "device": "CS-12   E",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 44,
+      "record_id": "6341",
+      "age": 67,
+      "sex": "Male",
+      "device": "AT-6 C 5.5",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 45,
+      "record_id": "9133",
+      "age": 56,
+      "sex": "Female",
+      "device": "AT-6 C 5.5",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 46,
+      "record_id": "11411",
+      "age": 39,
+      "sex": "Male",
+      "device": "CS-12   E",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 47,
+      "record_id": "13404",
+      "age": 56,
+      "sex": "Male",
+      "device": "CS-12",
+      "ground_truth": [
+        "NORM"
+      ]
+    }
+  ],
+  "cpsc2018": [
+    {
+      "index": 0,
+      "record_id": "cpsc2018_00002",
+      "age": 61,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "CD",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 1,
+      "record_id": "cpsc2018_00826",
+      "age": 55,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "AFIB"
+      ]
+    },
+    {
+      "index": 2,
+      "record_id": "cpsc2018_01720",
+      "age": 73,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "STTC",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 3,
+      "record_id": "cpsc2018_02593",
+      "age": 81,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "AFIB"
+      ]
+    },
+    {
+      "index": 4,
+      "record_id": "cpsc2018_03476",
+      "age": 44,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "AFIB"
+      ]
+    },
+    {
+      "index": 5,
+      "record_id": "cpsc2018_04322",
+      "age": 67,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "AFIB"
+      ]
+    },
+    {
+      "index": 6,
+      "record_id": "cpsc2018_00000",
+      "age": 76,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 7,
+      "record_id": "cpsc2018_00822",
+      "age": 62,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 8,
+      "record_id": "cpsc2018_01664",
+      "age": 64,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 9,
+      "record_id": "cpsc2018_02524",
+      "age": 88,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 10,
+      "record_id": "cpsc2018_03442",
+      "age": 58,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 11,
+      "record_id": "cpsc2018_04272",
+      "age": 59,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 12,
+      "record_id": "cpsc2018_00021",
+      "age": 44,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 13,
+      "record_id": "cpsc2018_00918",
+      "age": 48,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 14,
+      "record_id": "cpsc2018_01866",
+      "age": 62,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 15,
+      "record_id": "cpsc2018_02609",
+      "age": 68,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 16,
+      "record_id": "cpsc2018_03375",
+      "age": 65,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 17,
+      "record_id": "cpsc2018_04294",
+      "age": 53,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 18,
+      "record_id": "cpsc2018_00005",
+      "age": 28,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 19,
+      "record_id": "cpsc2018_00878",
+      "age": 74,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 20,
+      "record_id": "cpsc2018_01658",
+      "age": 82,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 21,
+      "record_id": "cpsc2018_02581",
+      "age": 49,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 22,
+      "record_id": "cpsc2018_03408",
+      "age": 59,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 23,
+      "record_id": "cpsc2018_04242",
+      "age": 53,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 24,
+      "record_id": "cpsc2018_00085",
+      "age": 65,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "AFIB"
+      ]
+    },
+    {
+      "index": 25,
+      "record_id": "cpsc2018_00170",
+      "age": 67,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "OTHER"
+      ]
+    },
+    {
+      "index": 26,
+      "record_id": "cpsc2018_00255",
+      "age": 62,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "OTHER"
+      ]
+    },
+    {
+      "index": 27,
+      "record_id": "cpsc2018_00340",
+      "age": 51,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 28,
+      "record_id": "cpsc2018_00425",
+      "age": 69,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 29,
+      "record_id": "cpsc2018_00510",
+      "age": 79,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 30,
+      "record_id": "cpsc2018_00595",
+      "age": 20,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "OTHER"
+      ]
+    },
+    {
+      "index": 31,
+      "record_id": "cpsc2018_00680",
+      "age": 16,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 32,
+      "record_id": "cpsc2018_00765",
+      "age": 85,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 33,
+      "record_id": "cpsc2018_00850",
+      "age": 74,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "OTHER"
+      ]
+    },
+    {
+      "index": 34,
+      "record_id": "cpsc2018_00935",
+      "age": 42,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 35,
+      "record_id": "cpsc2018_01020",
+      "age": 62,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 36,
+      "record_id": "cpsc2018_01105",
+      "age": 76,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 37,
+      "record_id": "cpsc2018_01190",
+      "age": 88,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 38,
+      "record_id": "cpsc2018_01275",
+      "age": 24,
+      "sex": "Female",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "OTHER"
+      ]
+    },
+    {
+      "index": 39,
+      "record_id": "cpsc2018_01360",
+      "age": 76,
+      "sex": "Male",
+      "device": "11 Chinese Clinical Hospitals",
+      "ground_truth": [
+        "OTHER"
+      ]
+    }
+  ],
+  "georgia": [
+    {
+      "index": 0,
+      "record_id": "georgia_02790",
+      "age": 72,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "MI",
+        "CD"
+      ]
+    },
+    {
+      "index": 1,
+      "record_id": "georgia_03117",
+      "age": 73,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "MI",
+        "STTC"
+      ]
+    },
+    {
+      "index": 2,
+      "record_id": "georgia_04493",
+      "age": 75,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "CD"
+      ]
+    },
+    {
+      "index": 3,
+      "record_id": "georgia_05261",
+      "age": 59,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "HYP"
+      ]
+    },
+    {
+      "index": 4,
+      "record_id": "georgia_05490",
+      "age": 62,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "HYP"
+      ]
+    },
+    {
+      "index": 5,
+      "record_id": "georgia_05919",
+      "age": 60,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "HYP"
+      ]
+    },
+    {
+      "index": 6,
+      "record_id": "georgia_00003",
+      "age": 78,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "AFIB"
+      ]
+    },
+    {
+      "index": 7,
+      "record_id": "georgia_01058",
+      "age": 69,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "CD",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 8,
+      "record_id": "georgia_02219",
+      "age": 69,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "AFIB"
+      ]
+    },
+    {
+      "index": 9,
+      "record_id": "georgia_03260",
+      "age": 69,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "CD",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 10,
+      "record_id": "georgia_04589",
+      "age": 84,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "CD",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 11,
+      "record_id": "georgia_06036",
+      "age": 79,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "HYP",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 12,
+      "record_id": "georgia_00000",
+      "age": 62,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "CD"
+      ]
+    },
+    {
+      "index": 13,
+      "record_id": "georgia_01268",
+      "age": 77,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "CD"
+      ]
+    },
+    {
+      "index": 14,
+      "record_id": "georgia_02483",
+      "age": 42,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "CD",
+        "HYP"
+      ]
+    },
+    {
+      "index": 15,
+      "record_id": "georgia_03830",
+      "age": 60,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "CD",
+        "HYP"
+      ]
+    },
+    {
+      "index": 16,
+      "record_id": "georgia_05195",
+      "age": 74,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 17,
+      "record_id": "georgia_06490",
+      "age": 71,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "CD"
+      ]
+    },
+    {
+      "index": 18,
+      "record_id": "georgia_01335",
+      "age": 61,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 19,
+      "record_id": "georgia_02583",
+      "age": 57,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "HYP"
+      ]
+    },
+    {
+      "index": 20,
+      "record_id": "georgia_03890",
+      "age": 73,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 21,
+      "record_id": "georgia_05156",
+      "age": 49,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 22,
+      "record_id": "georgia_06514",
+      "age": 62,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "HYP"
+      ]
+    },
+    {
+      "index": 23,
+      "record_id": "georgia_07804",
+      "age": 80,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 24,
+      "record_id": "georgia_00001",
+      "age": 46,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "HYP"
+      ]
+    },
+    {
+      "index": 25,
+      "record_id": "georgia_01289",
+      "age": 49,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "HYP"
+      ]
+    },
+    {
+      "index": 26,
+      "record_id": "georgia_02695",
+      "age": 74,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "HYP"
+      ]
+    },
+    {
+      "index": 27,
+      "record_id": "georgia_03943",
+      "age": 42,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "HYP"
+      ]
+    },
+    {
+      "index": 28,
+      "record_id": "georgia_05250",
+      "age": 55,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "HYP"
+      ]
+    },
+    {
+      "index": 29,
+      "record_id": "georgia_06498",
+      "age": 67,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "HYP"
+      ]
+    },
+    {
+      "index": 30,
+      "record_id": "georgia_00004",
+      "age": 58,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 31,
+      "record_id": "georgia_01246",
+      "age": 59,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 32,
+      "record_id": "georgia_02502",
+      "age": 69,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 33,
+      "record_id": "georgia_03688",
+      "age": 73,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 34,
+      "record_id": "georgia_04932",
+      "age": 21,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 35,
+      "record_id": "georgia_06319",
+      "age": 51,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 36,
+      "record_id": "georgia_00129",
+      "age": 25,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "CD"
+      ]
+    },
+    {
+      "index": 37,
+      "record_id": "georgia_00258",
+      "age": 67,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 38,
+      "record_id": "georgia_00387",
+      "age": 67,
+      "sex": "Male",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 39,
+      "record_id": "georgia_00516",
+      "age": 26,
+      "sex": "Female",
+      "device": "Emory University Hospital, Atlanta",
+      "ground_truth": [
+        "STTC",
+        "CD",
+        "HYP"
+      ]
+    }
+  ],
+  "chapman_shaoxing": [
+    {
+      "index": 0,
+      "record_id": "JS00078",
+      "age": 51,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "MI",
+        "CD",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 1,
+      "record_id": "JS01487",
+      "age": 44,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "CD"
+      ]
+    },
+    {
+      "index": 2,
+      "record_id": "JS04159",
+      "age": 76,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "MI",
+        "STTC"
+      ]
+    },
+    {
+      "index": 3,
+      "record_id": "JS06274",
+      "age": 56,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "CD"
+      ]
+    },
+    {
+      "index": 4,
+      "record_id": "JS07692",
+      "age": 70,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "MI",
+        "STTC",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 5,
+      "record_id": "JS08983",
+      "age": 23,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "MI",
+        "STTC"
+      ]
+    },
+    {
+      "index": 6,
+      "record_id": "JS00001",
+      "age": 85,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "STTC",
+        "CD",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 7,
+      "record_id": "JS01305",
+      "age": 72,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "AFIB"
+      ]
+    },
+    {
+      "index": 8,
+      "record_id": "JS02609",
+      "age": 76,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "AFIB"
+      ]
+    },
+    {
+      "index": 9,
+      "record_id": "JS03799",
+      "age": 63,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "AFIB"
+      ]
+    },
+    {
+      "index": 10,
+      "record_id": "JS05102",
+      "age": 79,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "STTC",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 11,
+      "record_id": "JS06253",
+      "age": 82,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "AFIB"
+      ]
+    },
+    {
+      "index": 12,
+      "record_id": "JS01358",
+      "age": 67,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 13,
+      "record_id": "JS02731",
+      "age": 89,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "STTC",
+        "CD"
+      ]
+    },
+    {
+      "index": 14,
+      "record_id": "JS04073",
+      "age": 52,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "STTC",
+        "CD",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 15,
+      "record_id": "JS05290",
+      "age": 65,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 16,
+      "record_id": "JS06560",
+      "age": 19,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "CD"
+      ]
+    },
+    {
+      "index": 17,
+      "record_id": "JS07957",
+      "age": 83,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "CD",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 18,
+      "record_id": "JS01387",
+      "age": 46,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 19,
+      "record_id": "JS02798",
+      "age": 84,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "STTC",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 20,
+      "record_id": "JS04051",
+      "age": 54,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 21,
+      "record_id": "JS05360",
+      "age": 80,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "STTC",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 22,
+      "record_id": "JS06632",
+      "age": 83,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "STTC",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 23,
+      "record_id": "JS07969",
+      "age": 42,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "STTC"
+      ]
+    },
+    {
+      "index": 24,
+      "record_id": "JS00727",
+      "age": 89,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "HYP",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 25,
+      "record_id": "JS00766",
+      "age": 69,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "STTC",
+        "HYP",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 26,
+      "record_id": "JS01325",
+      "age": 48,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "HYP"
+      ]
+    },
+    {
+      "index": 27,
+      "record_id": "JS04440",
+      "age": 82,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "HYP",
+        "AFIB"
+      ]
+    },
+    {
+      "index": 28,
+      "record_id": "JS07386",
+      "age": 68,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "HYP"
+      ]
+    },
+    {
+      "index": 29,
+      "record_id": "JS08079",
+      "age": 54,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "STTC",
+        "CD",
+        "HYP"
+      ]
+    },
+    {
+      "index": 30,
+      "record_id": "JS00008",
+      "age": 46,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 31,
+      "record_id": "JS01262",
+      "age": 72,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 32,
+      "record_id": "JS02495",
+      "age": 72,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 33,
+      "record_id": "JS03629",
+      "age": 46,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 34,
+      "record_id": "JS04785",
+      "age": 75,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 35,
+      "record_id": "JS05916",
+      "age": 61,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "NORM"
+      ]
+    },
+    {
+      "index": 36,
+      "record_id": "JS00133",
+      "age": 75,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "OTHER"
+      ]
+    },
+    {
+      "index": 37,
+      "record_id": "JS00266",
+      "age": 70,
+      "sex": "Male",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "AFIB"
+      ]
+    },
+    {
+      "index": 38,
+      "record_id": "JS00395",
+      "age": 63,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "OTHER"
+      ]
+    },
+    {
+      "index": 39,
+      "record_id": "JS00530",
+      "age": 64,
+      "sex": "Female",
+      "device": "chapman_shaoxing",
+      "ground_truth": [
+        "STTC"
+      ]
+    }
+  ]
+}

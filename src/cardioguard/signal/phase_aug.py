@@ -17,7 +17,11 @@ from typing import Sequence
 
 import numpy as np
 from scipy import signal
-import torch
+
+try:
+    import torch
+except ImportError:  # Lightweight cloud inference runtimes (e.g. Vercel ONNX) do not need PyTorch
+    torch = None  # type: ignore[assignment]
 
 
 @dataclass(frozen=True)
@@ -205,6 +209,8 @@ class StochasticAllPassAugmenter:
         self.pad_left = int(pad_left)
         self.n_fft = int(n_fft)
 
+        if torch is None:
+            raise ImportError("StochasticAllPassAugmenter requires PyTorch (training-time only).")
         # Precompute normalized frequency grid for rfft of length n_fft
         freqs = torch.fft.rfftfreq(self.n_fft, d=1.0)  # cycles/sample in [0, 0.5]
         omega = 2.0 * math.pi * freqs  # radians/sample in [0, pi]
@@ -221,13 +227,20 @@ class StochasticAllPassAugmenter:
             )
         return self._cache_device[key]
 
-    @torch.no_grad()
     def apply_fixed_sections_torch(
         self,
-        x: torch.Tensor,
+        x: "torch.Tensor",
         sections: Sequence[AllPassSection],
-    ) -> torch.Tensor:
+    ) -> "torch.Tensor":
         """Apply a deterministic all-pass cascade to tensor (..., T) via padded exact FFT."""
+        with torch.no_grad():
+            return self._apply_fixed_sections_torch_impl(x, sections)
+
+    def _apply_fixed_sections_torch_impl(
+        self,
+        x: "torch.Tensor",
+        sections: Sequence[AllPassSection],
+    ) -> "torch.Tensor":
         if not sections:
             return x
         orig_len = x.shape[-1]
@@ -260,14 +273,17 @@ class StochasticAllPassAugmenter:
         y_pad = torch.fft.irfft(X * H, n=n_fft, dim=-1)
         return y_pad[..., pad_left : pad_left + orig_len].to(x.dtype)
 
-    @torch.no_grad()
-    def __call__(self, x: torch.Tensor) -> torch.Tensor:
+    def __call__(self, x: "torch.Tensor") -> "torch.Tensor":
         """Apply random per-recording unitary all-pass phase cascades to batch (B, C, T).
 
         Note: Complex FFT multiplication runs on CPU (via Intel MKL, ~0.8 ms/batch of 128)
         to guarantee numerical determinism and avoid Intel XPU complex-mask driver faults,
         returning the result on the input tensor's original device.
         """
+        with torch.no_grad():
+            return self._call_impl(x)
+
+    def _call_impl(self, x: "torch.Tensor") -> "torch.Tensor":
         if x.ndim != 3:
             raise ValueError(f"Expected 3D tensor (B, C, T), got shape {tuple(x.shape)}")
         orig_device = x.device

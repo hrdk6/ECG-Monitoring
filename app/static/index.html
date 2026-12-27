@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioGuard — 12-Lead ECG Triage &amp; Cross-Country Phase-Robustness Workstation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-pulse" width="26" height="22" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+        <path d="M1 12H6.5L9.5 4L13.2 19L16.8 8.5L19.2 12H27" stroke="#C81E1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <span class="brand-name">CardioGuard</span>
+        <span class="brand-sub">Phase-Invariant 12-Lead ECG Triage</span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="screening" role="tab" aria-selected="true">Live 12-Lead Screening</button>
+      <button class="nav-tab" data-tab="benchmark" role="tab" aria-selected="false">Cross-Country Benchmark</button>
+      <button class="nav-tab" data-tab="upload" role="tab" aria-selected="false">Upload Real ECG</button>
+    </nav>
+
+    <div class="topbar-meta">
+      <span class="mono-pill">Trained: Germany (PTB-XL)</span>
+      <span class="mono-pill accent">Cold Test: China &amp; USA</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- TAB 1: LIVE 12-LEAD CLINICAL SCREENING -->
+    <section id="tab-screening" class="tab-panel active">
+      <div class="control-strip">
+        <div class="control-group">
+          <label for="cohort-select">Hospital cohort</label>
+          <select id="cohort-select"></select>
+        </div>
+        <div class="control-group">
+          <label for="pathology-filter">Filter cases</label>
+          <select id="pathology-filter">
+            <option value="ALL">All clinical cases</option>
+            <option value="MI">MI — Heart Attack</option>
+            <option value="AFIB">AFIB — Atrial Fibrillation</option>
+            <option value="CD">CD — Conduction Defect</option>
+            <option value="STTC">STTC — ST/T Ischemia</option>
+            <option value="HYP">HYP — Hypertrophy</option>
+            <option value="NORM">NORM — Normal ECG</option>
+          </select>
+        </div>
+        <div class="control-group case-picker-group">
+          <label for="case-select">Real hospital patient</label>
+          <div class="case-nav">
+            <button id="prev-case" class="icon-btn" title="Previous patient">&lsaquo;</button>
+            <select id="case-select"></select>
+            <button id="next-case" class="icon-btn" title="Next patient">&rsaquo;</button>
+          </div>
+        </div>
+        <div class="control-group toggles-group">
+          <label class="toggle-check">
+            <input type="checkbox" id="toggle-gradcam" checked />
+            <span>Grad-CAM overlay</span>
+          </label>
+          <label class="toggle-check">
+            <input type="checkbox" id="toggle-ghost" checked />
+            <span>Overlay clean trace</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="triage-layout">
+        <!-- LEFT HERO: AUTHENTIC 12-LEAD HOSPITAL ECG PAPER -->
+        <div class="ecg-stage">
+          <div class="ecg-paper-header">
+            <div class="patient-strip" id="patient-strip">Loading real clinical recording...</div>
+            <div class="paper-calibration mono">25 mm/s &nbsp;|&nbsp; 10 mm/mV &nbsp;|&nbsp; 100 Hz</div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="ecg-canvas" width="1280" height="720"></canvas>
+          </div>
+
+          <!-- INTERACTIVE HARDWARE FILTER & PHASE DISPERSION SIMULATOR -->
+          <div class="simulator-bar">
+            <div class="sim-top">
+              <div>
+                <h2 class="sim-title">ECG Machine Filter &amp; Phase Dispersion Simulator</h2>
+                <p class="sim-desc">Test how real-time ambulance/rural monitor causal filtering or unitary all-pass phase dispersion (|H(f)| = 1.0) affects Standard Baseline vs. CardioGuard AP-Aug.</p>
+              </div>
+              <div class="sim-preset-buttons" id="probe-buttons">
+                <button class="probe-btn active" data-probe="clean">Clean Native</button>
+                <button class="probe-btn" data-probe="zero_phase_monitor">Zero-Phase Control</button>
+                <button class="probe-btn" data-probe="causal_hpf_05">Causal 0.5 Hz HPF</button>
+                <button class="probe-btn" data-probe="causal_monitor_05_40">Causal Ambulance 0.5–40 Hz</button>
+                <button class="probe-btn danger" data-probe="allpass_135ms">All-Pass 135 ms</button>
+              </div>
+            </div>
+
+            <div class="sim-slider-row">
+              <label for="gd-slider">Continuous unitary all-pass group delay (&tau;<sub>g</sub>)</label>
+              <input type="range" id="gd-slider" min="0" max="150" step="5" value="0" />
+              <span class="mono slider-readout" id="gd-readout">0 ms (Off)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT RAIL: CLINICAL TRIAGE & BASELINE VS AP-AUG COMPARISON -->
+        <aside class="decision-rail">
+          <div id="triage-banner" class="triage-banner routine">
+            <div class="triage-head">
+              <span class="triage-badge" id="triage-tier">ROUTINE</span>
+              <span class="hr-readout mono" id="hr-readout">-- bpm</span>
+            </div>
+            <p class="triage-action" id="triage-action">Select a patient ECG to run real-time triage screening.</p>
+            <div class="triage-footer">
+              <span id="gt-badge" class="gt-pill">Verified Dx: —</span>
+              <span id="uncertainty-readout" class="mono small-muted">H = — bits</span>
+            </div>
+          </div>
+
+          <div class="panel-block">
+            <div class="block-head">
+              <h3>Diagnostic Screening Probabilities</h3>
+              <span class="legend-inline">
+                <span class="dot dot-ap"></span>AP-Aug Ensemble
+                <span class="dot dot-base"></span>Baseline
+              </span>
+            </div>
+            <p class="hint-text">Click any condition below to inspect its 12-lead Grad-CAM attention on the ECG trace.</p>
+            <div id="prob-bars" class="prob-list"></div>
+          </div>
+
+          <div class="panel-block">
+            <div class="block-head">
+              <h3>Anatomical 12-Lead Attribution</h3>
+              <span class="mono small-muted" id="explained-label">—</span>
+            </div>
+            <div id="lead-bars" class="lead-grid"></div>
+          </div>
+
+          <div class="disclaimer-box">
+            Research &amp; triage decision-support prototype trained strictly on German PTB-XL recordings. Always confirm urgent findings with a licensed clinician.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: CROSS-COUNTRY BENCHMARK EXPLORER -->
+    <section id="tab-benchmark" class="tab-panel">
+      <div class="bench-header">
+        <div>
+          <h1>Cross-Country Generalization &amp; Phase-Sensitivity Benchmark</h1>
+          <p class="bench-lead">Every deep model was trained exclusively on German hospital recordings (PTB-XL Folds 1–8, strict patient-disjoint splits) and evaluated cold on independent hospital networks in China and the United States.</p>
+        </div>
+        <div id="bench-kpi-strip" class="kpi-strip"></div>
+      </div>
+
+      <div class="bench-table-card">
+        <div class="block-head">
+          <h2>Multi-Country Macro-AUROC &amp; Phase-Drop Recovery Summary</h2>
+          <span class="mono small-muted">1,000x Bootstrap 95% CIs &amp; Paired Significance Tests</span>
+        </div>
+        <div class="table-wrap">
+          <table id="benchmark-table" class="data-table">
+            <thead>
+              <tr>
+                <th>Hospital Cohort</th>
+                <th>N ECGs</th>
+                <th>LightGBM Clean</th>
+                <th>Baseline Clean</th>
+                <th>Ensemble Clean (95% CI)</th>
+                <th>Baseline @ 135 ms</th>
+                <th>AP-Aug @ 135 ms</th>
+                <th>Phase Recovery %</th>
+                <th>Paired p-value</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="figures-grid">
+        <figure class="fig-card">
+          <img src="/api/figures/fig1_cross_country_generalization.png" alt="Cross-country generalization" loading="lazy" />
+          <figcaption>Cold zero-shot cross-country generalization across Germany, China (CPSC 2018 &amp; Chapman-Shaoxing), and USA (Georgia G12EC).</figcaption>
+        </figure>
+        <figure class="fig-card">
+          <img src="/api/figures/fig2_phase_dispersion_stress_test.png" alt="Phase dispersion stress test" loading="lazy" />
+          <figcaption>Confound-decoupled unitary all-pass phase sweep (&tau;<sub>g</sub> = 0–135 ms) with linear-phase FIR delay control.</figcaption>
+        </figure>
+        <figure class="fig-card">
+          <img src="/api/figures/fig3_pathology_phase_vulnerability.png" alt="Pathology vulnerability" loading="lazy" />
+          <figcaption>Per-pathology phase vulnerability showing acute conduction defect &amp; MI degradation under baseline training vs. AP-Aug stability.</figcaption>
+        </figure>
+        <figure class="fig-card">
+          <img src="/api/figures/fig4_waveform_and_filter_physics.png" alt="Waveform filter physics" loading="lazy" />
+          <figcaption>Signal physics on a real German MI+CD ECG: unitary all-pass filters preserve |H(f)|=1 while distorting QRS/ST phase.</figcaption>
+        </figure>
+        <figure class="fig-card">
+          <img src="/api/figures/fig5_roc_and_calibration.png" alt="ROC and calibration" loading="lazy" />
+          <figcaption>6-class ROC discrimination and Fold-9 Temperature-Scaled reliability calibration curves.</figcaption>
+        </figure>
+        <figure class="fig-card">
+          <img src="/api/figures/fig6_subgroup_fairness_audit.png" alt="Subgroup fairness" loading="lazy" />
+          <figcaption>Demographic fairness (age, sex) and Schiller ECG hardware device consistency audit.</figcaption>
+        </figure>
+        <figure class="fig-card full-width">
+          <img src="/api/figures/fig7_gradcam_clinical_gallery.png" alt="Grad-CAM clinical gallery" loading="lazy" />
+          <figcaption>12-lead temporal Grad-CAM &amp; anatomical lead attribution across real MI, AFIB, Conduction Defect, and Hypertrophy ECGs.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- TAB 3: UPLOAD REAL ECG -->
+    <section id="tab-upload" class="tab-panel">
+      <div class="upload-shell">
+        <h1>Screen Your Own Real 12-Lead ECG Recording</h1>
+        <p class="bench-lead">Upload a standard 12-lead ECG file in millivolts (CSV with columns <code>I..V6</code>, NumPy <code>.npy</code> of shape <code>12xT</code> or <code>Tx12</code>, or a PhysioNet WFDB <code>.hea</code> + <code>.dat/.mat</code> pair). The signal is canonicalized, resampled to 100 Hz, and screened live on the calibrated CardioGuard paper viewer.</p>
+
+        <form id="upload-form" class="upload-card">
+          <label class="dropzone" id="dropzone" for="file-input">
+            <input type="file" id="file-input" multiple accept=".csv,.txt,.npy,.hea,.dat,.mat" />
+            <span class="dropzone-title">Choose 12-lead ECG file(s) or drop here</span>
+            <span class="dropzone-sub" id="upload-file-list">Accepts .csv, .npy, or paired .hea + .dat/.mat WFDB records</span>
+          </label>
+
+          <div class="upload-options">
+            <div class="control-group">
+              <label for="upload-fs">Input sampling rate (Hz, for CSV/NPY)</label>
+              <input type="number" id="upload-fs" value="100" min="50" max="1000" step="50" />
+            </div>
+            <button type="submit" class="primary-btn">Run Clinical Screening</button>
+          </div>
+          <div id="upload-error" class="error-banner hidden"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

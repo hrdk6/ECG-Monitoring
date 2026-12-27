@@ -12,8 +12,6 @@ import json
 from typing import Any
 
 import numpy as np
-from scipy.optimize import minimize_scalar
-from sklearn.metrics import f1_score, roc_curve
 
 from cardioguard.config import CLASS_DESCRIPTIONS, CLASS_NAMES, CLASS_URGENCY
 
@@ -47,6 +45,8 @@ class ClinicalCalibrator:
         target_sensitivities: dict[str, float] | None = None,
     ) -> "ClinicalCalibrator":
         """Fit temperature scaling and clinical thresholds strictly on PTB-XL Validation Fold 9."""
+        from scipy.optimize import minimize_scalar
+        from sklearn.metrics import f1_score, roc_curve
         if target_sensitivities is None:
             target_sensitivities = {
                 "NORM": 0.85,
