@@ -374,21 +374,21 @@ To deploy full multi-model 12-lead ECG inference on Vercel Fluid Compute without
 ```mermaid
 sequenceDiagram
     autonumber
-    box rgb(239, 246, 255) Clinical Client
+    box rgba(29,78,216,0.16) Clinical Client
         actor Clinician as Browser Workstation (25 mm/s ECG Canvas)
     end
-    box rgb(240, 253, 250) Vercel Fluid Compute (Python 3.12)
+    box rgba(15,118,110,0.16) Vercel Fluid Compute (Python 3.12)
         participant API as FastAPI (app/main.py)
         participant DSP as SciPy ClinicalFilterSuite
         participant ORT as ONNX Runtime (3 Models + Occlusion)
     end
 
     Clinician->>API: GET /api/screen (cohort, index, filter_probe / custom_gd_ms)
-    rect rgb(254, 243, 199)
+    rect rgba(217,119,6,0.16)
         API->>DSP: Apply native, causal 0.5-40 Hz, or unitary all-pass cascade
         DSP-->>API: Filtered 12x1000 mV trace + clean reference trace
     end
-    rect rgb(237, 233, 254)
+    rect rgba(109,40,217,0.16)
         API->>ORT: Forward pass: Baseline, AP-Aug (+ feats/attn), Inception1D
         API->>ORT: Batched 12-lead counterfactual occlusion pass (batch = 12)
         ORT-->>API: Logits (parity < 4e-6), temporal CAM, 12-lead attribution
