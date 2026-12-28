@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="CardioGuard AI — Cross-Country Phase-Invariant 12-Lead Clinical ECG Screening">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B192C"/>
+      <stop offset="55%" stop-color="#102A43"/>
+      <stop offset="100%" stop-color="#0F3547"/>
+    </linearGradient>
+    <linearGradient id="traceTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.15"/>
+      <stop offset="45%" stop-color="#2DD4BF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#5EEAD4" stop-opacity="1.0"/>
+    </linearGradient>
+    <linearGradient id="traceCrimson" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F87171" stop-opacity="0.08"/>
+      <stop offset="50%" stop-color="#EF4444" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FCA5A5" stop-opacity="0.75"/>
+    </linearGradient>
+    <pattern id="minorGrid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#1E3A5F" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="majorGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" fill="url(#minorGrid)"/>
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#2B4C73" stroke-width="1.0" stroke-opacity="0.55"/>
+    </pattern>
+    <filter id="glow" x="-15%" y="-30%" width="130%" height="160%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="waveClip">
+      <rect x="640" y="28" width="528" height="204" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .title { font: 700 38px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #F8FAFC; letter-spacing: -0.02em; }
+    .subtitle { font: 400 15.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #CBD5E1; }
+    .mono { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #94A3B8; }
+    .pill-txt { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #E2E8F0; }
+    .pill-accent { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #5EEAD4; }
+    .label-teal { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #5EEAD4; }
+    .label-red { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #FCA5A5; }
+    .ecg-sweep {
+      stroke-dasharray: 640;
+      stroke-dashoffset: 640;
+      animation: drawWave 4.2s linear infinite;
+    }
+    .ecg-sweep-delayed {
+      stroke-dasharray: 640;
+      stroke-dashoffset: 640;
+      animation: drawWave 4.2s linear infinite;
+      animation-delay: -0.18s;
+    }
+    .scan-bar {
+      animation: scanMove 4.2s linear infinite;
+    }
+    .pulse-ring {
+      transform-origin: 48px 54px;
+      animation: ringPulse 2.4s ease-out infinite;
+    }
+    @keyframes drawWave {
+      0% { stroke-dashoffset: 640; opacity: 0.95; }
+      85% { stroke-dashoffset: 0; opacity: 1.0; }
+      100% { stroke-dashoffset: 0; opacity: 0.25; }
+    }
+    @keyframes scanMove {
+      0% { transform: translateX(0px); opacity: 0.0; }
+      5% { opacity: 0.85; }
+      85% { transform: translateX(528px); opacity: 0.85; }
+      100% { transform: translateX(528px); opacity: 0.0; }
+    }
+    @keyframes ringPulse {
+      0% { transform: scale(0.8); opacity: 0.85; }
+      100% { transform: scale(2.1); opacity: 0.0; }
+    }
+  </style>
+
+  <!-- Chassis Background -->
+  <rect width="1200" height="260" rx="14" fill="url(#bgGrad)"/>
+  <rect width="1200" height="260" rx="14" fill="url(#majorGrid)" opacity="0.5"/>
+  <rect x="1" y="1" width="1198" height="258" rx="13" fill="none" stroke="#334E68" stroke-width="1.5"/>
+
+  <!-- Left Clinical Identity Block -->
+  <circle cx="48" cy="54" r="7" fill="none" stroke="#14B8A6" stroke-width="1.8" class="pulse-ring"/>
+  <circle cx="48" cy="54" r="4.5" fill="#14B8A6"/>
+  <text x="66" y="58" class="mono" fill="#5EEAD4">CLINICAL 12-LEAD ECG SCREENING &amp; PHASE-INVARIANT TRIAGE</text>
+
+  <text x="42" y="114" class="title">CardioGuard AI</text>
+  <text x="42" y="144" class="subtitle">Trained strictly on German hospitals (PTB-XL). Validated cold across</text>
+  <text x="42" y="166" class="subtitle">China and the United States across 52,711 real patient ECG recordings.</text>
+
+  <!-- Metric Pills -->
+  <g transform="translate(42, 192)">
+    <rect x="0" y="0" width="176" height="30" rx="6" fill="#162E47" stroke="#2D4F73" stroke-width="1"/>
+    <text x="12" y="19" class="pill-txt">52,711 REAL 12-LEAD ECGs</text>
+
+    <rect x="188" y="0" width="174" height="30" rx="6" fill="#0D3A3C" stroke="#14B8A6" stroke-width="1"/>
+    <text x="200" y="19" class="pill-accent">97.9%–99.3% RECOVERY</text>
+
+    <rect x="374" y="0" width="196" height="30" rx="6" fill="#162E47" stroke="#2D4F73" stroke-width="1"/>
+    <text x="386" y="19" class="pill-txt">0.9323 GER | 0.9007 CN</text>
+  </g>
+
+  <!-- Right Live Oscilloscope Panel -->
+  <rect x="640" y="28" width="528" height="204" rx="10" fill="#071320" stroke="#243B53" stroke-width="1.4"/>
+  <rect x="640" y="28" width="528" height="204" rx="10" fill="url(#majorGrid)" opacity="0.65"/>
+
+  <!-- Oscilloscope Header Metadata -->
+  <text x="656" y="50" class="label-teal">LEAD II / V2  |  AP-AUG INVARIANT (|H(f)| = 1.0)</text>
+  <text x="1032" y="50" class="mono">25 mm/s  10 mm/mV</text>
+  <text x="656" y="218" class="label-red">DASHED: CAUSAL PHASE-DISPERSED WAVEFORM (tau_g = 135 ms)</text>
+
+  <!-- Animated ECG Waveforms inside Clip -->
+  <g clip-path="url(#waveClip)">
+    <!-- Phase-dispersed ghost trace (crimson) -->
+    <path
+      d="M 640 138 L 680 138 Q 690 128 700 138 L 716 142 L 724 152 L 735 80 L 748 164 L 760 122 Q 778 112 796 138 L 842 138
+         Q 852 128 862 138 L 878 142 L 886 152 L 897 80 L 910 164 L 922 122 Q 940 112 958 138 L 1004 138
+         Q 1014 128 1024 138 L 1040 142 L 1048 152 L 1059 80 L 1072 164 L 1084 122 Q 1102 112 1120 138 L 1168 138"
+      fill="none"
+      stroke="url(#traceCrimson)"
+      stroke-width="2.0"
+      stroke-dasharray="5 4"
+      opacity="0.72"
+    />
+
+    <!-- Native clean clinical ECG trace sweeping live (teal with subtle glow) -->
+    <path
+      class="ecg-sweep"
+      filter="url(#glow)"
+      d="M 640 138 L 672 138 Q 682 126 692 138 L 708 138 L 714 148 L 722 68 L 730 162 L 738 136 Q 756 116 774 138 L 834 138
+         Q 844 126 854 138 L 870 138 L 876 148 L 884 68 L 892 162 L 900 136 Q 918 116 936 138 L 996 138
+         Q 1006 126 1016 138 L 1032 138 L 1038 148 L 1046 68 L 1054 162 L 1062 136 Q 1080 116 1098 138 L 1168 138"
+      fill="none"
+      stroke="url(#traceTeal)"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- Sweeping telemetry cursor line -->
+    <rect x="640" y="28" width="2.5" height="204" fill="#5EEAD4" opacity="0.6" class="scan-bar"/>
+  </g>
+</svg>
